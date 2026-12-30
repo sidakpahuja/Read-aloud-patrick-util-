@@ -80,9 +80,9 @@ class Cancelled(Exception):
     pass
 
 
-def prepare(text, voice, temporary, cancelled=lambda: False, progress=lambda *_: None):
+def prepare(text, voice, temporary, cancelled=lambda: False, progress=lambda *_: None, phrase=False):
     """Cache a naturally pronounced PCM clip once per unique token."""
-    words = tokenize(text)
+    words = phrases(text) if phrase else tokenize(text)
     unique = list(dict.fromkeys(word.text for word in words))
     clips = {}
     rate = None
@@ -141,3 +141,20 @@ def render(plan, path, delay, cancelled=lambda: False):
         Path(path).unlink(missing_ok=True)
         raise
     return Track(starts, cursor/rate, delay)
+
+
+def phrases(text):
+    groups, pending = [], []
+    for token in core.checked_text(text).split():
+        if not any(ch.isalnum() for ch in token):
+            continue
+        pending.append(token)
+        end = token.rstrip('”’"\')]').endswith(('.', '!', '?'))
+        if end or len(pending) >= 5 or (len(pending) >= 3 and token.endswith((',', ';', ':'))):
+            groups.append(Word(' '.join(pending), end))
+            pending = []
+    if pending:
+        groups.append(Word(' '.join(pending), False))
+    if not groups:
+        raise ValueError('No readable phrases')
+    return groups

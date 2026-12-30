@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.6.0
+
+Optional local Kokoro Heart setup, reusable voice worker and phrase dictation.
+
 ## 2.5.0
 
 - Added two in-process Flite voices and automatic short sections.

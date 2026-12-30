@@ -9,7 +9,8 @@ import wave
 
 MAX_TEXT = 250_000
 MAX_FILE = 100 * 1024 * 1024
-VOICES = {"slt": "Clara · US", "rms": "Miles · US", "en-gb": "English (UK)", "en-us": "English (US)", "en": "English (default)"}
+import heart
+VOICES = {"heart": "Heart · Kokoro", "slt": "Clara · US", "rms": "Miles · US", "en-gb": "English (UK)", "en-us": "English (US)", "en": "English (default)"}
 
 
 def checked_text(text):
@@ -49,7 +50,9 @@ def synthesize(text, path, voice="en-gb"):
     if voice not in VOICES:
         raise ValueError("Unknown speech voice.")
     text = checked_text(text)
-    if voice in ("slt", "rms"):
+    if voice == "heart":
+        heart.speak(text, path)
+    elif voice in ("slt", "rms"):
         from speech import speak
         speak(text, Path(path), voice)
     else:

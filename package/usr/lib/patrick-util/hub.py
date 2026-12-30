@@ -92,7 +92,7 @@ def build(w,box,add,label):
         add(inner,label(title,'tiletitle'));add(inner,label(desc,'hint'))
         b.connect('clicked',lambda _,k=key:w.nav.set_active_id(k))
         grid.attach(b,i%2,i//2,1,1)
-    add(start,label('PATRICK UTIL    /    2.5','tag'))
+    add(start,label('PATRICK UTIL    /    2.6','tag'))
     games=page('games','Gracekit','Choose a game or manage your custom switches.')
     for key,name in [('ring','Elden Ring'),('factory','Factorio'),('luanti','Luanti'),('custom','Custom switches')]:
         b=add(games,G.Button(label=name))

@@ -1,8 +1,8 @@
 Package: patrick-util
-Version: 2.5.0
+Version: 2.6.0
 Architecture: amd64
 Maintainer: Gracekit Local Build <local@localhost>
-Depends: python3 (>= 3.12), python3-gi, gir1.2-gtk-3.0, libflite1, espeak-ng, mpv, poppler-utils
+Depends: python3 (>= 3.12), python3-gi, gir1.2-gtk-3.0, libflite1, espeak-ng, mpv, poppler-utils, curl, python3-venv, libespeak-ng1
 Section: utils
 Priority: optional
 Description: Patrick UTIL desktop settings, search, Reader and Gracekit

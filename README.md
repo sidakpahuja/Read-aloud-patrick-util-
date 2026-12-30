@@ -2,11 +2,20 @@
 
 A native GTK 3 desktop utility suite for Linux Mint 22.x / Ubuntu 24.04 and compatible AMD64 systems. Built around lightweight local tools rather than a background AI service.
 
-**Current version: 2.5.0**
+**Current version: 2.6.0**
+## Kokoro Heart and phrase dictation
 
-## Reader 2.5
+After installing the 2.6 package, run `patrick-install-heart` as your normal user.
+It installs kokoro-onnx in a private environment, downloads the model and voices
+from [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx), and synthesizes
+a preview before enabling Heart. Restart Patrick and choose Read aloud → Phrase mode.
+Try 2 seconds between groups of up to five words. Writing mode still reads single
+words. Playback is local after setup. For damaged downloads run
+`patrick-install-heart --repair`. Model files are separate from this package.
 
-Clara (CMU SLT) and Miles (CMU RMS) are offline US English voices. The new default runs in-process. Use Previous and Next to navigate sections. The counter and timeline show the current section. There may be a brief pause as a new section loads. Listening starts at 1×. Writing starts with one second of silence between words.
+## Voice options
+
+Clara (CMU SLT) and Miles (CMU RMS) are offline US English voices. Flite runs in-process. Use Previous and Next to navigate sections. The counter and timeline show the current section. There may be a brief pause as a new section loads. Listening starts at 1×. Writing starts with one second of silence between words.
 
 ## Features
 
@@ -20,14 +29,14 @@ Clara (CMU SLT) and Miles (CMU RMS) are offline US English voices. The new defau
 | Patrick Voice | Optional controls for an independently installed Patrick voice service and Studio. |
 | Gracekit | Local single-player game tools, custom configuration switches and save backups. |
 
-Reader uses CMU Flite by default, with optional eSpeak NG voices, mpv and Poppler locally. No API keys, accounts, cloud speech services or GPU are needed. On-device text extraction supports selectable-text PDFs; scanned documents need OCR first. Writing mode caches individual word pronunciations; each section contains at most 80 words and advances automatically, and a gap adjustment briefly rebuilds the timeline at the current word.
+Reader uses Kokoro after setup or CMU Flite by default, with optional eSpeak NG voices, mpv and Poppler locally. No API keys, accounts, cloud speech services or GPU are needed. On-device text extraction supports selectable-text PDFs; scanned documents need OCR first. Writing mode caches individual word pronunciations; each section contains at most 80 words and advances automatically, and a gap adjustment briefly rebuilds the timeline at the current word.
 
 ## Install
 
-Download the `patrick-util_2.5.0_amd64.deb` package from a release, if available, or build it locally using the instructions below. Then:
+Download the `patrick-util_2.6.0_amd64.deb` package from a release, if available, or build it locally using the instructions below. Then:
 
 ```sh
-sudo apt install ./patrick-util_2.5.0_amd64.deb
+sudo apt install ./patrick-util_2.6.0_amd64.deb
 patrick-util
 ```
 
@@ -57,7 +66,7 @@ Build and test on Linux:
 sudo apt install python3 python3-gi gir1.2-gtk-3.0 libflite1 espeak-ng mpv poppler-utils dpkg-dev
 bash scripts/build-deb.sh /path/to/ermod-engine-release.tar.gz
 bash scripts/test.sh /path/to/ermod-engine-release.tar.gz
-sudo apt install ./dist/patrick-util_2.5.0_amd64.deb
+sudo apt install ./dist/patrick-util_2.6.0_amd64.deb
 ```
 
 The source-only Reader/discovery/switch tests can also run without the third-party engine:

@@ -70,11 +70,12 @@ class ReaderPage:
         self.voice = G.ComboBoxText()
         for key, name in core.VOICES.items():
             self.voice.append(key, name)
-        self.voice.set_active_id("slt")
+        self.voice.set_active_id("heart" if core.heart.installed() else "slt")
         self.voice.connect("changed", self.edited)
         add(settings, self.voice)
         self.mode = G.ComboBoxText()
         self.mode.append("listen", "Listening mode")
+        self.mode.append("phrase", "Phrase mode")
         self.mode.append("write", "Writing mode")
         self.mode.set_active_id("listen")
         add(settings, self.mode)
@@ -97,7 +98,7 @@ class ReaderPage:
         writing = box(True, 6)
         self.rates.add_named(writing, "write")
         row = add(writing, box(False, 10))
-        add(row, label("Pause between words", "hint"))
+        add(row, label("Pause after speech", "hint"))
         self.delay = G.Scale.new_with_range(G.Orientation.HORIZONTAL, .25, 5.0, .25)
         self.delay.set_value(1.0)
         self.delay.set_digits(2)
@@ -106,9 +107,9 @@ class ReaderPage:
         self.gap_label = add(row, label("1.00 sec", "status"))
         self.delay.connect("value-changed", self.delay_changed)
         self.button(row, "1 sec", lambda: self.delay.set_value(1.0))
-        add(writing, label("Natural pronunciation • An extra 1 second after each sentence.", "hint"))
+        add(writing, label("Phrase mode groups up to 5 words. Sentence endings add 1 second.", "hint"))
         self.rates.set_visible_child_name("listen")
-        self.rates.connect("map", lambda w: w.set_visible_child_name(self.active_mode))
+        self.rates.connect("map", lambda w: w.set_visible_child_name("listen" if self.active_mode == "listen" else "write"))
 
         self.timeline = G.Scale.new_with_range(G.Orientation.HORIZONTAL, 0, 1, .1)
         self.timeline.set_draw_value(False)
@@ -181,7 +182,7 @@ class ReaderPage:
 
     def mode_changed(self, *_):
         self.active_mode = self.mode.get_active_id()
-        self.rates.set_visible_child_name(self.active_mode)
+        self.rates.set_visible_child_name("listen" if self.active_mode == "listen" else "write")
         self.edited()
 
     def delay_changed(self, *_):
@@ -194,7 +195,7 @@ class ReaderPage:
 
     def apply_delay(self):
         self.delay_timer = 0
-        if self.closed or self.active_mode != "write" or self.busy or not (self.player and self.ready and self.track):
+        if self.closed or self.active_mode == "listen" or self.busy or not (self.player and self.ready and self.track):
             return False
         if abs(self.track.delay - self.delay.get_value()) < .001:
             return False
@@ -303,9 +304,9 @@ class ReaderPage:
             try:
                 audio = Path(temp.name) / "speech.wav"
                 built_plan, track = plan, None
-                if mode == "write":
+                if mode != "listen":
                     if built_plan is None:
-                        built_plan = dictation.prepare(text, voice, temp.name, cancel.is_set, progress)
+                        built_plan = dictation.prepare(text, voice, temp.name, cancel.is_set, progress, phrase=mode == "phrase")
                     track = dictation.render(built_plan, audio, gap, cancel.is_set)
                     duration = track.duration
                 else:
@@ -324,7 +325,7 @@ class ReaderPage:
 
     def generation_progress(self, token, done, total):
         if not self.closed and token == self.generation:
-            self.status.set_text(f"Preparing pronunciation: {done}/{total} unique words…")
+            self.status.set_text(f"Preparing pronunciation: {done}/{total} clips…")
         return False
 
     def generated(self, token, temp, duration, plan, track, error):
@@ -462,7 +463,7 @@ class ReaderPage:
         self.next.set_sensitive(self.part+1 < len(self.parts))
         active = bool(self.player and self.ready)
         self.play.set_label("Preparing…" if self.busy or (self.player and not self.ready) else (
-            "⏸  Pause" if active and not self.paused else "▶  Resume" if active else "▶  Dictate" if self.active_mode == "write" else "▶  Listen"))
+            "⏸  Pause" if active and not self.paused else "▶  Resume" if active else "▶  Dictate" if self.active_mode != "listen" else "▶  Listen"))
         self.play.set_sensitive(bool(self.parts) and not self.busy and (not self.player or active))
         for b in (self.back, self.forward, self.timeline):
             b.set_sensitive(active)
@@ -473,8 +474,9 @@ class ReaderPage:
         self.total.set_text(core.format_time(self.duration))
         if self.track and self.plan:
             index = self.track.word_at(self.position)
+            unit = "Phrase" if self.active_mode == "phrase" else "Word"
             word = self.plan.words[index].text
-            self.word_position.set_text(f"Word {index+1}/{len(self.plan.words)}  •  {word}")
+            self.word_position.set_text(f"{unit} {index+1}/{len(self.plan.words)}  •  {word}")
         else:
             self.word_position.set_text("")
 

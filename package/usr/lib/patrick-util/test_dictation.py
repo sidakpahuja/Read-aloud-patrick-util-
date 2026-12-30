@@ -59,3 +59,11 @@ class TestDictation(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class PhraseTests(unittest.TestCase):
+    def test_punctuation(self):
+        self.assertEqual(d.phrases('On the trail, listen carefully. Then stop!'),
+                         [d.Word('On the trail,',False),d.Word('listen carefully.',True),d.Word('Then stop!',True)])
+
+    def test_limit(self):
+        self.assertEqual([len(w.text.split()) for w in d.phrases('hello '*13)], [5,5,3])
