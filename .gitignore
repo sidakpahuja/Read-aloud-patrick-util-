@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+.env.*
+*.pem
+*.key
+*.log
+*.deb
+*.wav
+eng.tgz
+ermod-engine*.tar.gz
+dist/
+build/

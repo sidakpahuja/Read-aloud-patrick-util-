@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Patrick UTIL
+Comment=Desktop tools, Patrick Search, Voice, PDF Reader and Gracekit
+Exec=patrick-util
+Icon=patrick-util
+Terminal=false
+Type=Application
+Categories=Game;Utility;
+Keywords=Reader;PDF;Text-to-speech;Gracekit;Factorio;Luanti;Elden Ring;Proton;Mods;

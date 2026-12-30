@@ -1,0 +1,78 @@
+ermod-engine — Licence
+
+Copyright 2026 Alano Terblanche. All rights reserved.
+
+This licence covers the three binaries distributed together as an
+ermod-engine release — `ermod-engine`, `ermod-launcher.exe` and
+`ermod-runtime.dll` — and their source, which is not public.
+
+--------------------------------------------------------------------------
+What you may do
+--------------------------------------------------------------------------
+
+You may download, install and use these binaries, free of charge, for any
+purpose including commercial streaming and video, on any number of machines
+you control. You may make copies for backup. You may write, run, publish and
+sell mods that run on this engine; the engine claims nothing in your mods.
+
+You may redistribute the release archive unmodified and in full — including
+this licence and the `licenses/` directory — provided you do not charge for
+it and do not present it as your own work. Linking to the official Releases
+page is preferred, because a stale copy of an engine that gates on game
+version is a support burden for everyone.
+
+--------------------------------------------------------------------------
+What you may not do
+--------------------------------------------------------------------------
+
+You may not reverse engineer, decompile or disassemble the binaries, except
+to the extent that applicable law expressly permits despite this limitation.
+
+You may not modify or patch the binaries, distribute modified copies, or
+distribute the binaries separately from the release archive they came in.
+
+You may not remove or alter this licence, the version identifiers embedded in
+the binaries, or the third-party notices in `licenses/`.
+
+You may not use the binaries as a component of a paid product or service, or
+sell them, whether alone or bundled.
+
+--------------------------------------------------------------------------
+Third-party components
+--------------------------------------------------------------------------
+
+These binaries statically link software under its own terms, whose full text
+ships in the `licenses/` directory of the release archive:
+
+  * Lua 5.4.7 — MIT — Copyright (C) 1994-2024 Lua.org, PUC-Rio.
+  * ermod-lua, the mod front end — Apache-2.0 — from the open repository at
+    https://github.com/Benehiko/elden-ring-mods, together with its NOTICE.
+  * Dear ImGui — MIT — Copyright (c) 2014-2025 Omar Cornut.
+
+Nothing in this licence limits any right you have under those licences with
+respect to those components.
+
+--------------------------------------------------------------------------
+Warranty and liability
+--------------------------------------------------------------------------
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
+ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+This software injects code into a running game process. Use it offline, as
+its documentation instructs. The author is not responsible for account
+action taken against you by a game's publisher, for lost save data, or for
+any other consequence of running modified game code.
+
+--------------------------------------------------------------------------
+Not affiliated with FromSoftware
+--------------------------------------------------------------------------
+
+ELDEN RING is the property of FromSoftware, Inc. and Bandai Namco
+Entertainment Inc. This software is unaffiliated with and unendorsed by
+either, distributes no game data, and never writes to a game installation.
+It requires a legitimately installed copy of the game, which it only reads.

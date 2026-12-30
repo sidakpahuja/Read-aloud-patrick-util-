@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Patrick Search
+Icon=system-search
+Exec=patrick-search
+Categories=Utility;
+Terminal=false

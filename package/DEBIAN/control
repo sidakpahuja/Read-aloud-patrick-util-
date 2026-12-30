@@ -1,0 +1,10 @@
+Package: patrick-util
+Version: 2.5.0
+Architecture: amd64
+Maintainer: Gracekit Local Build <local@localhost>
+Depends: python3 (>= 3.12), python3-gi, gir1.2-gtk-3.0, libflite1, espeak-ng, mpv, poppler-utils
+Section: utils
+Priority: optional
+Description: Patrick UTIL desktop settings, search, Reader and Gracekit
+ Native GTK interface with offline PDF/text narration, word-paced dictation and Steam tools. Includes the full unmodified
+ ermod-engine 0.9.0 archive by Alano Terblanche and multi-game tools.
